@@ -25,3 +25,23 @@ Este repositorio contiene mi trabajo para la evidencia de problemas de programac
 - Uso un nodo auxiliar al inicio de la lista ordenada, así insertar el nodo más chico no es un caso especial.
  
 **Complejidad:** tiempo O(n²) en el peor caso, porque cada nodo puede recorrer toda la lista ordenada. Espacio extra O(1), porque solo uso apuntadores y el nodo auxiliar.
+
+
+## Problema 2 - Estructuras lineales
+ 
+- **Problema:** [622. Design Circular Queue](https://leetcode.com/problems/design-circular-queue/)
+- **Dificultad:** Mediana
+- **Mi solución en LeetCode:** [Ver solución](https://leetcode.com/problems/design-circular-queue/solutions/8633546/codigo-solucion-problema-2-by-g3ok_28-o4ij/)
+- **Código:** [622_DesignCircularQueue.cpp](622_DesignCircularQueue.cpp)
+- **Video explicativo:** [Ver video](https://drive.google.com/file/d/1R30uL2CZp72BMd2Cj83gyKTSXmgMYTJv/view?usp=sharing)
+ 
+**Tema y qué pide:** estructura lineal, una cola circular (ring buffer). Hay que diseñar la clase `MyCircularQueue` de tamaño fijo `k`, con comportamiento FIFO y las operaciones `enQueue`, `deQueue`, `Front`, `Rear`, `isEmpty` e `isFull`. El último lugar se conecta con el primero para reutilizar los espacios que se liberan, y no se puede usar la `queue` de C++.
+ 
+**Cómo lo resolví:** uso un vector de tamaño `k` como si fuera un círculo y guardo dos datos: `inicio` (posición del frente) y `cantidad` (cuántos elementos hay). El siguiente lugar libre es `(inicio + cantidad) % capacidad`; el `%` hace que al llegar al final del arreglo se regrese al principio. `Rear` se calcula con `(inicio + cantidad - 1) % capacidad`, y `Front` y `Rear` regresan -1 si la cola está vacía.
+ 
+**Detalles importantes:**
+- En `deQueue` no borro nada: solo muevo `inicio` un lugar y reduzco `cantidad`. El dato viejo se sobrescribe después.
+- Llevo la cuenta con `cantidad` y no comparando índices de inicio y fin, porque así una cola vacía y una llena no se confunden (con índices ambas apuntan al mismo lugar).
+ 
+**Complejidad:** todas las operaciones son O(1), porque solo calculan índices. Espacio O(k) por el arreglo.
+ 

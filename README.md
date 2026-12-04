@@ -44,4 +44,24 @@ Este repositorio contiene mi trabajo para la evidencia de problemas de programac
 - Llevo la cuenta con `cantidad` y no comparando índices de inicio y fin, porque así una cola vacía y una llena no se confunden (con índices ambas apuntan al mismo lugar).
  
 **Complejidad:** todas las operaciones son O(1), porque solo calculan índices. Espacio O(k) por el arreglo.
+
+
+## Problema 3 - Estructuras no lineales
+ 
+- **Problema:** [1971. Find if Path Exists in Graph](https://leetcode.com/problems/find-if-path-exists-in-graph/)
+- **Dificultad:** Fácil
+- **Mi solución en LeetCode:** [Ver solución](https://leetcode.com/problems/find-if-path-exists-in-graph/solutions/8633586/codigo-solucion-problema-3-by-g3ok_28-sluf/)
+- **Código:** [1971_FindifPathExistsinGraph.cpp](1971_FindifPathExistsinGraph.cpp)
+- **Video explicativo:** [Ver video](https://drive.google.com/file/d/13In0dPGX3xynubiPFHc040JSb6QBz5Vg/view?usp=sharing)
+ 
+**Tema y qué pide:** estructura no lineal, grafos. Dado un grafo bidireccional con `n` vértices (de 0 a n - 1) representado como una lista de aristas, hay que decir si existe un camino entre `source` y `destination`.
+ 
+**Cómo lo resolví:** convierto la lista de aristas en una lista de adyacencia (un vector donde la posición `u` guarda los vecinos de `u`), agregando cada arista en ambos sentidos. Después hago un DFS desde `source` con una pila: saco un vértice, reviso sus vecinos y los que no he visitado los marco y los agrego. Si saco `destination`, regreso `true`; si la pila se vacía, no están conectados y regreso `false`.
+ 
+**Detalles importantes:**
+- El arreglo `visitado` evita ciclos infinitos, y marco cada vértice al meterlo a la pila para que nunca entre dos veces.
+- Si `source == destination`, regreso `true` desde el inicio.
+- Uso una pila con un vector en lugar de recursión, porque con `n` hasta 200,000 un grafo en forma de línea podría desbordar la pila de llamadas.
+ 
+**Complejidad:** tiempo O(n + e), donde `e` es el número de aristas, porque cada vértice y cada arista se revisan a lo mucho una vez. Espacio O(n + e) por la lista de adyacencia y el arreglo de visitados.
  
